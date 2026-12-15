@@ -51,7 +51,7 @@ export async function getAdminEvent(id: string): Promise<EventRecord | null> {
 export async function getPublicOrder(code: string) {
   const supabase = createAdminSupabase();
   const { data: order, error } = await supabase.from("orders")
-    .select("id, public_code, status, created_at, payment_method, total_usd, total_bs, events(title, date, time)")
+    .select("id, public_code, status, created_at, payment_method, quantity, total_usd, total_bs, events(title, date, time)")
     .eq("public_code", code.toUpperCase()).maybeSingle();
   if (error || !order) return null;
   const { data: tickets } = await supabase.from("tickets").select("attendee_name, code, checked_in")
